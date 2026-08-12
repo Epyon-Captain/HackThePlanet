@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 🌐 Epyon AI University
+    url: https://github.com/EpyonAI/EpyonAI-University
+    about: Learn about the nonprofit campus behind the Adapt-a-thon.
+  - name: 🧭 Pathfinder
+    url: https://github.com/EpyonAI/Pathfinder
+    about: The mobile-first AI Guide for learners.
+  - name: 📰 Compass News Network
+    url: https://github.com/EpyonAI/Compass-News-Network-
+    about: News without editors — just algorithms.

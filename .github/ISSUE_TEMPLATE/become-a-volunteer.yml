@@ -1,0 +1,40 @@
+name: "🙌 Volunteer with Epyon"
+description: "Offer your time and talent to Epyon AI University and the Adapt-a-thon."
+title: "[Volunteer] <your name or handle>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        We'd love your help! Tell us a little about you and a human from the crew will reach out.
+  - type: input
+    id: name
+    attributes:
+      label: Name or handle
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Best way to reach you
+      description: "Email, social handle, or 'reply here on GitHub'."
+    validations:
+      required: true
+  - type: checkboxes
+    id: interests
+    attributes:
+      label: How would you like to help? (pick any)
+      options:
+        - label: "Mentoring / coaching learners"
+        - label: "Designing or building modules"
+        - label: "Writing / plain-language editing"
+        - label: "Accessibility review (ADHD, dyslexia, low-literacy)"
+        - label: "Event help (Atlanta & beyond)"
+        - label: "Community, social, outreach"
+        - label: "Something else (say below)"
+  - type: textarea
+    id: about
+    attributes:
+      label: Anything you'd like us to know?
+      placeholder: "Your skills, availability, what excites you about the mission…"
+    validations:
+      required: false

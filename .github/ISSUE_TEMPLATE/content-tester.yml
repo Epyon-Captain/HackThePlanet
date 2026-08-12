@@ -1,0 +1,38 @@
+name: "🧪 Become a content tester"
+description: "Try Adapt-a-thon modules as a real learner and tell us what works."
+title: "[Tester] <your name or handle>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Content testers are the heart of the Adapt-a-thon. You try modules and share honest feedback
+        so we learn what truly helps real learners. **You do not need any tech or teaching background.**
+  - type: input
+    id: name
+    attributes:
+      label: Name or handle
+    validations:
+      required: true
+  - type: input
+    id: contact
+    attributes:
+      label: Best way to reach you
+    validations:
+      required: true
+  - type: checkboxes
+    id: perspective
+    attributes:
+      label: Which perspectives can you test from? (totally optional — share only what you're comfortable with)
+      options:
+        - label: "I have ADHD / test for attention & focus"
+        - label: "I'm dyslexic / test for reading load"
+        - label: "I'm an adult or emerging reader / test for literacy"
+        - label: "I use assistive technology (screen reader, etc.)"
+        - label: "I'm a general learner / fresh eyes"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      placeholder: "Time you can give, devices you use (phone/laptop), languages…"
+    validations:
+      required: false

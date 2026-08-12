@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Adapt-a-thon · Epyon AI University</title>
+  <meta name="description" content="The Adapt-a-thon is a community hackathon: take the world's most boring lesson and turn it into a learning module people actually love. Categories for ADHD, dyslexia, and literacy — plus a free-for-all round. Live at Atlanta Technology Week." />
+  <meta name="color-scheme" content="dark light" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Adapt-a-thon · Epyon AI University" />
+  <meta property="og:description" content="Turn the world's most boring lesson into something people love to learn. Compete, vote, and help make knowledge accessible to everyone." />
+  <meta property="og:type" content="website" />
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%2335e0c8'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' font-family='sans-serif' fill='%23052b26'%3EA%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <div class="eventbar" role="note">
+    📍 Live this week at <strong>Atlanta Technology Week</strong> · 2-day AI event · Come say hi to the Epyon crew 👋
+  </div>
+
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Adapt-a-thon home">
+        <span class="brand__mark" aria-hidden="true">A</span>
+        <span class="brand__name">
+          Adapt-a-thon
+          <small>Epyon AI University</small>
+        </span>
+      </a>
+
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#challenge">The Challenge</a>
+        <a href="#categories">Categories</a>
+        <a href="#how">How it works</a>
+        <a href="#involve">Get involved</a>
+        <a href="#ecosystem">Epyon</a>
+      </nav>
+
+      <div class="nav__tools">
+        <button class="iconbtn" id="readable-toggle" type="button" aria-pressed="false"
+                title="Switch to easier-to-read text: bigger, more spacing, shorter lines">
+          <span aria-hidden="true">🔠</span><span data-label>Readable text</span>
+        </button>
+        <button class="iconbtn" id="theme-toggle" type="button" aria-pressed="false"
+                title="Switch light / dark theme">
+          <span data-icon aria-hidden="true">☀️</span><span data-label>Light</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <span id="top"></span>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero__grid">
+        <div>
+          <span class="kicker">🛠️ A hackathon for good</span>
+          <h1 id="hero-title">Take the <span class="grad">most boring lesson</span> in the world. Make people love it.</h1>
+          <p class="hero__lead">
+            The <strong>Adapt-a-thon</strong> is a community challenge from Epyon AI University.
+            Everyone starts from the same dull lesson. Whoever turns it into the most fun,
+            most <em>accessible</em> learning module wins — voted on by the community.
+          </p>
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=module-submission.yml">🚀 Enter the challenge</a>
+            <a class="btn btn--accent" href="#involve">💚 Support / volunteer</a>
+            <a class="btn btn--ghost" href="#how">See how it works</a>
+          </div>
+          <p class="hero__note">Free to enter · No account fees · Beginners and AI-assisted builders welcome.</p>
+        </div>
+
+        <div class="flipcard" aria-label="Example of adapting a boring lesson">
+          <h3>The starting lesson</h3>
+          <p class="boring">“How to write a professional business email.”</p>
+          <div class="arrow" aria-hidden="true">⬇️ adapt it ⬇️</div>
+          <h3>One way to make it fun</h3>
+          <p class="fun">
+            <span class="chip">🎮 Game</span>
+            “Inbox Zero Hero” — rescue a panicking founder by rewriting their
+            5 disaster emails before the big meeting. Earn a badge for tone, clarity, and the perfect subject line.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE CHALLENGE -->
+    <section id="challenge" aria-labelledby="challenge-title">
+      <div class="wrap">
+        <p class="section__eyebrow">The challenge</p>
+        <h2 id="challenge-title">Same boring lesson. Your imagination.</h2>
+        <p class="section__intro lead-max">
+          For the main rounds, <strong>everyone adapts the same lesson</strong> so the playing field is fair:
+          <strong>“How to write a business email.”</strong> It's dry on purpose. Your job is to turn it into a
+          module a real learner would <em>choose</em> to finish — a game, a story, a comic, a song, a
+          simulation, a chat adventure. Any format. The only rule: it has to teach the skill and be a joy to use.
+        </p>
+        <div class="grid grid--3" style="margin-top:28px">
+          <div class="card">
+            <h3><span class="emoji" aria-hidden="true">📥</span> The brief</h3>
+            <p>The full lesson brief — objectives, must-cover points, and what "done" looks like — lives in the repo.</p>
+            <p><a href="challenge/business-email/brief.md">Read the business-email brief →</a></p>
+          </div>
+          <div class="card">
+            <h3><span class="emoji" aria-hidden="true">🧩</span> Any medium</h3>
+            <p>Web app, slide deck, video, board game, worksheet, a talking robot — if it teaches and delights, it counts.</p>
+          </div>
+          <div class="card">
+            <h3><span class="emoji" aria-hidden="true">🤝</span> Build with AI</h3>
+            <p>Using an AI copilot to vibe-code your module is not just allowed — it's the point. Humans + machines, together.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <section id="categories" class="eco" aria-labelledby="cat-title">
+      <div class="wrap">
+        <p class="section__eyebrow">Categories · community voted</p>
+        <h2 id="cat-title">Adapt for a real learner</h2>
+        <p class="section__intro lead-max">
+          Great learning isn't one-size-fits-all. Pick a category and design your module for that learner's
+          brain and needs. The community votes for the best module in each category.
+        </p>
+        <div class="grid grid--4" style="margin-top:28px">
+          <div class="card">
+            <span class="pill pill--adhd">ADHD</span>
+            <h3 style="margin-top:12px"><span class="emoji" aria-hidden="true">⚡</span> ADHD</h3>
+            <p>Short bursts, instant feedback, movement, novelty, and a reason to keep going. Beat the "start" barrier.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill--dys">Dyslexia</span>
+            <h3 style="margin-top:12px"><span class="emoji" aria-hidden="true">🔤</span> Dyslexia</h3>
+            <p>Low-text, high-clarity. Audio, icons, generous spacing, and readable type that lightens the reading load.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill--lit">Literacy</span>
+            <h3 style="margin-top:12px"><span class="emoji" aria-hidden="true">📚</span> Literacy</h3>
+            <p>Plain language for emerging or adult readers. Meet people where they are, no jargon, real dignity.</p>
+          </div>
+          <div class="card">
+            <span class="pill pill--free">Free-for-all</span>
+            <h3 style="margin-top:12px"><span class="emoji" aria-hidden="true">🎲</span> Free-for-all</h3>
+            <p>The wild round. <strong>Any content, any learner.</strong> Bring your own boring lesson and adapt it however you like.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <p class="section__eyebrow">How it works</p>
+        <h2 id="how-title">From idea to winning module</h2>
+        <div class="grid grid--2" style="margin-top:20px; align-items:start">
+          <div class="steps">
+            <div class="step"><div class="step__num" aria-hidden="true"></div>
+              <div><h3>Pick your lane</h3><p>Choose a category — ADHD, Dyslexia, Literacy, or Free-for-all.</p></div></div>
+            <div class="step"><div class="step__num" aria-hidden="true"></div>
+              <div><h3>Read the brief</h3><p>Grab the business-email lesson brief (or bring your own, for free-for-all).</p></div></div>
+            <div class="step"><div class="step__num" aria-hidden="true"></div>
+              <div><h3>Build your module</h3><p>Any format. Copy the submission template so judges know how to run it.</p></div></div>
+            <div class="step"><div class="step__num" aria-hidden="true"></div>
+              <div><h3>Submit it</h3><p>Open a submission via the button below — or send a pull request to the <code>submissions/</code> folder.</p></div></div>
+            <div class="step"><div class="step__num" aria-hidden="true"></div>
+              <div><h3>Community votes</h3><p>Entries go up for community voting. Content testers try each module and share feedback.</p></div></div>
+            <div class="step"><div class="step__num" aria-hidden="true"></div>
+              <div><h3>Winners celebrated</h3><p>Category winners get featured, badged, and considered for the real Epyon learning library.</p></div></div>
+          </div>
+          <div class="card">
+            <h3>What judges &amp; voters look for</h3>
+            <ul class="stack">
+              <li>😀 <strong>Fun</strong> — would a real learner choose to finish it?</li>
+              <li>♿ <strong>Accessibility</strong> — does it truly serve its category's learner?</li>
+              <li>🎯 <strong>Teaches the skill</strong> — they can write a solid business email after.</li>
+              <li>🧭 <strong>Clarity</strong> — easy to start, easy to follow.</li>
+              <li>✨ <strong>Originality</strong> — a fresh, memorable idea.</li>
+            </ul>
+            <p style="margin-top:16px">
+              <a class="btn btn--primary btn--block" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=module-submission.yml">📤 Submit your module</a>
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- GET INVOLVED -->
+    <section id="involve" class="involve eco" aria-labelledby="involve-title">
+      <div class="wrap">
+        <p class="section__eyebrow">Get involved</p>
+        <h2 id="involve-title">Not a coder? We still need you.</h2>
+        <p class="section__intro lead-max">
+          Epyon AI University is a nonprofit mission to make knowledge accessible to everyone. The Adapt-a-thon
+          runs on community. Here's how you can help — every one of these opens a short form on GitHub.
+        </p>
+        <div class="grid grid--4" style="margin-top:28px">
+          <a class="card card--link" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=support-donate.yml">
+            <h3><span class="emoji" aria-hidden="true">💚</span> Donate</h3>
+            <p>Fund scholarships, prizes, and free learning modules for people who need them most.</p>
+            <p><strong>Start here →</strong></p>
+          </a>
+          <a class="card card--link" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=become-a-volunteer.yml">
+            <h3><span class="emoji" aria-hidden="true">🙌</span> Volunteer</h3>
+            <p>Mentor, design, write, organize, or help run events. Tell us what you love to do.</p>
+            <p><strong>Sign up →</strong></p>
+          </a>
+          <a class="card card--link" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=content-tester.yml">
+            <h3><span class="emoji" aria-hidden="true">🧪</span> Content tester</h3>
+            <p>Try modules as a real learner and tell us what worked. ADHD, dyslexic &amp; new-reader testers especially wanted.</p>
+            <p><strong>Join testers →</strong></p>
+          </a>
+          <a class="card card--link" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=module-submission.yml">
+            <h3><span class="emoji" aria-hidden="true">🚀</span> Compete</h3>
+            <p>Enter the Adapt-a-thon and build a module. Solo or team, all skill levels.</p>
+            <p><strong>Enter now →</strong></p>
+          </a>
+        </div>
+        <p class="hero__note" style="margin-top:18px">
+          Prefer email or want to give another way? Open any form above and just say so — a human replies.
+        </p>
+      </div>
+    </section>
+
+    <!-- ECOSYSTEM -->
+    <section id="ecosystem" aria-labelledby="eco-title">
+      <div class="wrap">
+        <p class="section__eyebrow">The Epyon ecosystem</p>
+        <h2 id="eco-title">One mission: knowledge for everyone</h2>
+        <p class="section__intro lead-max">
+          The Adapt-a-thon is one piece of a bigger effort — humans and intelligent machines working together to
+          dismantle needless complexity and make hard things simple enough for anyone to understand.
+        </p>
+        <div class="grid grid--4" style="margin-top:28px">
+          <a class="card card--link" href="https://github.com/EpyonAI/EpyonAI-University">
+            <h3><span class="emoji" aria-hidden="true">🎓</span> Epyon AI University</h3>
+            <p>A virtual nonprofit campus adapting technical content into formats real people can understand.</p>
+          </a>
+          <a class="card card--link" href="https://github.com/EpyonAI/Pathfinder">
+            <h3><span class="emoji" aria-hidden="true">🧭</span> Pathfinder</h3>
+            <p>A mobile-first AI Guide that walks each learner from first gig income to a real career pathway.</p>
+          </a>
+          <a class="card card--link" href="https://github.com/EpyonAI/Compass-News-Network-">
+            <h3><span class="emoji" aria-hidden="true">📰</span> Compass News Network</h3>
+            <p>News without editors — algorithms that cluster coverage, surface consensus, and show divergence.</p>
+          </a>
+          <a class="card card--link" href="https://github.com/EpyonAI/patch">
+            <h3><span class="emoji" aria-hidden="true">🤖</span> Patch &amp; friends</h3>
+            <p>The Epyon crew's robotic companion and public story guide — the friendly face of the mission.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL CALLOUT -->
+    <section aria-labelledby="cta-title">
+      <div class="wrap">
+        <div class="callout">
+          <p class="section__eyebrow">Ready?</p>
+          <h2 id="cta-title" class="mt-0">Boring is a design problem. Come help us solve it.</h2>
+          <p class="lead-max" style="margin-inline:auto">
+            Whether you build, test, mentor, or give — you're helping make learning something everyone can reach.
+          </p>
+          <div>
+            <a class="btn btn--primary" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=module-submission.yml">🚀 Enter the Adapt-a-thon</a>
+            <a class="btn btn--accent" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=become-a-volunteer.yml">🙌 Volunteer</a>
+            <a class="btn btn--ghost" href="https://github.com/EpyonAI/Adapt-The-Planet/issues/new?template=support-donate.yml">💚 Donate</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footcols">
+        <div>
+          <a class="brand" href="#top" aria-label="Adapt-a-thon home" style="margin-bottom:12px">
+            <span class="brand__mark" aria-hidden="true">A</span>
+            <span class="brand__name">Adapt-a-thon<small>Epyon AI University</small></span>
+          </a>
+          <p style="color:var(--muted); max-width:38ch">
+            A community hackathon to make the most boring lessons genuinely fun — and accessible to every kind of learner.
+          </p>
+        </div>
+        <div>
+          <h4>The event</h4>
+          <a href="#challenge">The challenge</a>
+          <a href="#categories">Categories</a>
+          <a href="#how">How it works</a>
+          <a href="#involve">Get involved</a>
+        </div>
+        <div>
+          <h4>Epyon</h4>
+          <a href="https://github.com/EpyonAI/EpyonAI-University">Epyon AI University</a>
+          <a href="https://github.com/EpyonAI/Pathfinder">Pathfinder</a>
+          <a href="https://github.com/EpyonAI/Compass-News-Network-">Compass News</a>
+          <a href="https://github.com/EpyonAI/Adapt-The-Planet">This repo on GitHub</a>
+        </div>
+      </div>
+      <p class="finePrint">
+        © <span id="year">2026</span> Epyon AI University — a human + machine collaboration.
+        Built for accessibility: try the <em>Readable text</em> and theme toggles up top. 🖖
+      </p>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>

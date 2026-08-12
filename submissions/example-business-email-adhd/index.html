@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Inbox Zero Hero — Adapt-a-thon example</title>
+<style>
+  :root{
+    --bg:#0b1020; --card:#151d38; --ink:#eef2ff; --muted:#aab4d6;
+    --good:#35e0c8; --good-ink:#052b26; --bad:#ff6b8b; --accent:#ffb347; --border:#2a3766;
+  }
+  @media (prefers-color-scheme: light){
+    :root{ --bg:#f5f8ff; --card:#fff; --ink:#0b1020; --muted:#4a5578; --good:#0f9e8c; --good-ink:#fff; --border:#d3ddf5; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg);color:var(--ink);line-height:1.6;font-size:18px;
+    display:flex;min-height:100vh;align-items:center;justify-content:center;padding:20px}
+  .game{width:100%;max-width:560px;background:var(--card);border:1px solid var(--border);
+    border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  h1{font-size:1.5rem;margin:0 0 4px}
+  .sub{color:var(--muted);margin:0 0 16px;font-size:.95rem}
+  .bar{height:12px;background:var(--border);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .bar > i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--good),var(--accent));transition:width .4s ease}
+  .meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.85rem;margin-bottom:16px}
+  .prompt{background:rgba(255,107,139,.12);border:1px solid var(--border);border-radius:14px;padding:14px;margin-bottom:16px}
+  .prompt b{color:var(--bad)}
+  .q{font-weight:700;margin:0 0 12px}
+  button.opt{display:block;width:100%;text-align:left;margin:0 0 10px;padding:14px 16px;
+    border-radius:14px;border:2px solid var(--border);background:transparent;color:var(--ink);
+    font:inherit;cursor:pointer;min-height:52px;transition:border-color .12s ease}
+  button.opt:hover{border-color:var(--good)}
+  button.opt:focus-visible{outline:3px solid var(--good);outline-offset:3px}
+  .fb{border-radius:14px;padding:14px;margin:6px 0 14px;font-weight:600}
+  .fb.ok{background:rgba(53,224,200,.15);border:1px solid var(--good)}
+  .fb.no{background:rgba(255,107,139,.15);border:1px solid var(--bad)}
+  .next{background:var(--good);color:var(--good-ink);border:none;border-radius:999px;
+    padding:14px 22px;font:inherit;font-weight:800;cursor:pointer;min-height:52px}
+  .badge{text-align:center;font-size:4rem;margin:8px 0}
+  .hidden{display:none}
+  .replay{background:transparent;border:2px solid var(--border);color:var(--ink);
+    border-radius:999px;padding:10px 18px;font:inherit;cursor:pointer;margin-top:8px}
+</style>
+</head>
+<body>
+<main class="game" aria-live="polite">
+  <h1>📥 Inbox Zero Hero</h1>
+  <p class="sub">Your founder is panicking before a big meeting. Fix the email, one choice at a time.</p>
+  <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+  <div class="meta"><span id="progress">Email 1 of 4</span><span id="score">⭐ 0</span></div>
+
+  <div id="round">
+    <div class="prompt" id="prompt"></div>
+    <p class="q" id="question"></p>
+    <div id="options"></div>
+    <div id="feedback"></div>
+    <button class="next hidden" id="next">Next →</button>
+  </div>
+
+  <div id="end" class="hidden" style="text-align:center">
+    <div class="badge">🏅</div>
+    <h1>Inbox Zero!</h1>
+    <p id="endtext"></p>
+    <button class="replay" id="replay">Play again</button>
+  </div>
+</main>
+
+<script>
+/* Tiny, dependency-free micro-game. Each round teaches one email skill with
+   instant feedback — designed for short attention bursts. */
+var ROUNDS = [
+  { skill:"Subject line",
+    prompt:"<b>Disaster:</b> the subject line just says <em>“hi”</em>.",
+    q:"Pick the best subject line:",
+    opts:[
+      {t:"“Quick question”", ok:false, why:"Vague — the reader has no idea what's inside."},
+      {t:"“Meeting moved to 2pm Thu — can you confirm?”", ok:true, why:"Specific + tells the reader exactly what to do. 🎯"},
+      {t:"“IMPORTANT!!! READ NOW!!!”", ok:false, why:"All-caps and hype read as spam, not clarity."}
+    ]},
+  { skill:"Purpose up front",
+    prompt:"<b>Disaster:</b> three long paragraphs before the actual ask.",
+    q:"How should the email open?",
+    opts:[
+      {t:"With the main point in the first sentence.", ok:true, why:"Busy readers skim — say why you're writing right away. ✅"},
+      {t:"With a long story to give context first.", ok:false, why:"The reader may quit before reaching the ask."},
+      {t:"With an apology for bothering them.", ok:false, why:"Skip the throat-clearing; be clear and confident."}
+    ]},
+  { skill:"Call to action",
+    prompt:"<b>Disaster:</b> it ends with “anyway, let me know I guess.”",
+    q:"Choose a clear call to action:",
+    opts:[
+      {t:"“Please reply by 5pm today with a yes or no.”", ok:true, why:"One clear action + a deadline. The reader knows what to do. 🚀"},
+      {t:"“Whenever, no rush, up to you!”", ok:false, why:"No action and no timing — nothing happens."},
+      {t:"“Do the needful ASAP.”", ok:false, why:"Vague jargon; say the actual thing you need."}
+    ]},
+  { skill:"Tone & sign-off",
+    prompt:"<b>Disaster:</b> it's signed “peace out 💀”.",
+    q:"Pick a fitting close for a client email:",
+    opts:[
+      {t:"“Thanks so much — talk soon,\\nJordan”", ok:true, why:"Warm, professional, and signed. Perfect landing. 👌"},
+      {t:"“k thx bye”", ok:false, why:"Too casual for a client; reads as careless."},
+      {t:"(no sign-off at all)", ok:false, why:"A missing close feels abrupt and unfinished."}
+    ]}
+];
+
+var i=0, score=0, answered=false;
+var $=function(id){return document.getElementById(id)};
+
+function render(){
+  answered=false;
+  var r=ROUNDS[i];
+  $("prompt").innerHTML=r.prompt;
+  $("question").textContent=r.q;
+  $("progress").textContent="Email "+(i+1)+" of "+ROUNDS.length;
+  $("score").textContent="⭐ "+score;
+  $("fill").style.width=Math.round((i/ROUNDS.length)*100)+"%";
+  $("feedback").innerHTML="";
+  $("next").classList.add("hidden");
+  var box=$("options"); box.innerHTML="";
+  r.opts.forEach(function(o){
+    var b=document.createElement("button");
+    b.className="opt"; b.type="button"; b.textContent=o.t.replace(/\\n/g," / ");
+    b.onclick=function(){choose(o,b)};
+    box.appendChild(b);
+  });
+}
+
+function choose(o,btn){
+  if(answered) return;
+  answered=true;
+  Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){b.disabled=true;b.style.opacity=.6});
+  btn.style.opacity=1;
+  var fb=$("feedback");
+  if(o.ok){ score++; fb.className="fb ok"; fb.textContent="✅ "+o.why; }
+  else { fb.className="fb no"; fb.textContent="💡 "+o.why; }
+  $("score").textContent="⭐ "+score;
+  $("next").classList.remove("hidden");
+  $("next").focus();
+}
+
+$("next").onclick=function(){
+  i++;
+  if(i>=ROUNDS.length){ end(); } else { render(); }
+};
+
+function end(){
+  $("round").classList.add("hidden");
+  $("end").classList.remove("hidden");
+  $("fill").style.width="100%";
+  $("progress").textContent="Done!";
+  $("score").textContent="⭐ "+score;
+  $("endtext").textContent="You scored "+score+" / "+ROUNDS.length+
+    ". You just practiced subject lines, leading with your point, a clear call to action, and a professional close.";
+}
+
+$("replay").onclick=function(){
+  i=0;score=0;
+  $("end").classList.add("hidden");
+  $("round").classList.remove("hidden");
+  render();
+};
+
+render();
+</script>
+</body>
+</html>

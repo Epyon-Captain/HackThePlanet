@@ -1,0 +1,73 @@
+name: "🚀 Adapt-a-thon submission"
+description: "Enter a module you built for the Adapt-a-thon."
+title: "[Submission] <your module name> — <category>"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for entering the **Adapt-a-thon**! 🎉
+        Fill this in and we'll add your module to community voting.
+        Even better: also open a pull request adding your files to the `submissions/` folder
+        (copy `submissions/_TEMPLATE/`). No code? This form alone is fine.
+  - type: input
+    id: module-name
+    attributes:
+      label: Module name
+      placeholder: "e.g. Inbox Zero Hero"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - "ADHD"
+        - "Dyslexia"
+        - "Literacy"
+        - "Free-for-all"
+    validations:
+      required: true
+  - type: input
+    id: lesson
+    attributes:
+      label: Which lesson did you adapt?
+      description: "Main rounds use 'How to write a business email'. Free-for-all can use any lesson."
+      value: "How to write a business email"
+    validations:
+      required: true
+  - type: textarea
+    id: pitch
+    attributes:
+      label: The one-line pitch
+      placeholder: "What is it, and why is it fun?"
+    validations:
+      required: true
+  - type: input
+    id: try-it
+    attributes:
+      label: Link to try it
+      description: "A live demo, video, PDF, repo, or PR — however people can experience it."
+    validations:
+      required: false
+  - type: textarea
+    id: accessibility
+    attributes:
+      label: How does it serve your category's learner?
+      placeholder: "e.g. audio-first, short bursts, generous spacing, plain language…"
+    validations:
+      required: true
+  - type: input
+    id: builders
+    attributes:
+      label: Who built it? (names / handles / team)
+    validations:
+      required: false
+  - type: checkboxes
+    id: agreements
+    attributes:
+      label: Quick confirmations
+      options:
+        - label: "I'm okay with this module being shared publicly and shown during community voting."
+          required: true
+        - label: "I used only content I have the right to use."
+          required: true
